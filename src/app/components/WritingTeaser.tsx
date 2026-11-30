@@ -1,5 +1,5 @@
 import { LinkButton, Card } from "@a3kds/design-system";
-import { posts } from "../content";
+import { defaultFeatureWord, posts } from "../content";
 // Only CYAN remains: it colours the decorative word, which W-2 keeps local.
 // The featured surface and badge now take their colours from the package.
 import { CYAN } from "../boldPalette";
@@ -199,7 +199,7 @@ export function WritingTeaser({ posts: items = posts }: { posts?: typeof posts }
               opacity: 0.9,
             }}
           >
-            Judg&shy;ment.
+            {latest.featureWord ?? defaultFeatureWord}
           </p>
         </a>
 

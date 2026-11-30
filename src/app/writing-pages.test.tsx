@@ -6,9 +6,8 @@ import { Writing } from "./Writing";
 import { WritingPost } from "./WritingPost";
 import { posts, writingStats } from "./content";
 
-// The live content has one published essay and so renders no cards at all.
-// The card tests below need cards, so they render a fixture that has two real
-// essays after the featured one, and one stub.
+// The card tests use a fixture with two real essays after the featured one,
+// and one stub.
 const post = (over: Partial<(typeof posts)[number]>) =>
   ({
     slug: "a-slug",

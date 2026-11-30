@@ -3,17 +3,15 @@ import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { Ticker } from "./components/Ticker";
 import { Subscribe } from "./components/Subscribe";
-import { posts, writingStats, writingTicker } from "./content";
+import { defaultFeatureWord, posts, writingStats, writingTicker } from "./content";
 import { chrome, hrefFor, destination } from "./destinations";
-import { CYAN, MINT, NAVY } from "./boldPalette";
+import { CYAN, MINT, NAVY, ink } from "./boldPalette";
 
 const navLinks = chrome(
   ["home", "writing-index", "speaking", "resume"], "writing", "writing-index");
 const footerLinks = chrome(
   ["home", "linkedin", "email", "resume"], "writing");
 
-// `items` defaults to the published posts; tests pass fixtures to exercise the
-// card, stub and empty-section cases the live content does not currently have.
 export function Writing({ posts: items = posts }: { posts?: typeof posts } = {}) {
   const [latest, ...earlier] = items;
   return (
@@ -84,7 +82,8 @@ export function Writing({ posts: items = posts }: { posts?: typeof posts } = {})
                 color: "#ffffff",
                 textDecoration: "none",
                 borderRadius: 16,
-                padding: 56,
+                padding: "clamp(24px,5vw,56px)",
+                overflowWrap: "anywhere",
                 marginBottom: earlier.length > 0 ? 40 : 0,
                 boxShadow: "var(--a3kds-elevation-floating)" /* byte-identical to the literal it replaces */,
               }}
@@ -100,7 +99,7 @@ export function Writing({ posts: items = posts }: { posts?: typeof posts } = {})
                 </p>
               </div>
               <p aria-hidden="true" style={{ margin: 0, fontSize: "clamp(4rem,10vw,9rem)", fontWeight: 700, letterSpacing: "-0.05em", lineHeight: 0.85, color: CYAN, justifySelf: "end", textAlign: "right" }}>
-                Judg&shy;ment.
+                {latest.featureWord ?? defaultFeatureWord}
               </p>
             </a>
 
@@ -147,11 +146,7 @@ function PostCard({ post }: { post: (typeof posts)[number] }) {
           fontSize: "0.6875rem",
           letterSpacing: "0.14em",
           textTransform: "uppercase",
-          /* #8aabc2 is 2.42:1 on this white card - below AA for 11px text.
-             #476b85 (5.66:1) is the same value the muted text role carries in
-             light mode, and the literal matches this file's unmigrated style
-             rather than pre-empting the P07 migration. */
-          color: post.hasFullPost ? post.rule : "var(--a3kds-text-muted)",
+          color: post.hasFullPost ? ink(post.rule) : "var(--a3kds-text-muted)",
           margin: "auto 0 0",
           paddingTop: "var(--a3kds-space-4)",
           borderTop: "1px solid var(--a3kds-border-subtle)",

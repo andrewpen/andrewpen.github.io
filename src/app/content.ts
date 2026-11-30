@@ -339,13 +339,23 @@ export const speakingTopics = [
 ];
 
 // ─── Writing / essays ─────────────────────────────────────────────────────────
-// Only the first post below has a full essay body and a real page (see
-// src/app/WritingPost.tsx + writing/the-compound-professional-is-not-coming.html).
-// The rest are drafts: titles and excerpts only. They stay here so they are
-// ready to publish, but `posts` (what every page renders) leaves them out until
-// their essay exists. To publish one, give it a page and set hasFullPost: true.
+// Drafts stay out of `posts` until they have a page under writing/.
+
+export const defaultFeatureWord = "Judg\u00adment.";
+
+export const mentoringPost = {
+  slug: "mentoring-without-superficial-progress",
+  title: "Mentoring Without Superficial Progress",
+  date: "Nov 29, 2026",
+  words: "920 words",
+  rule: MINT,
+  excerpt: "In a mentorship call, sharpening the problem for someone else can look like progress while taking away the learning opportunity.",
+  featureWord: "Fram\u00ading.",
+  hasFullPost: true,
+};
 
 const allPosts = [
+  mentoringPost,
   {
     slug: "the-compound-professional-is-not-coming",
     title: "The Compound Professional Is Not Coming. It Is Already Here.",
