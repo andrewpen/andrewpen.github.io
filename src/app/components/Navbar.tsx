@@ -41,7 +41,7 @@ export function Navbar({ links, cta, logoHref = "/" }: NavbarProps) {
         }}
       >
         <a href={logoHref} style={{ display: "flex", alignItems: "center", gap: "var(--a3kds-space-3)", color: "#ffffff", textDecoration: "none" }}>
-          <img src="/img/logo.svg" alt="" width={30} height={30} style={{ display: "block", borderRadius: 9999 }} />
+          <img src="/img/logo-brand-blue-400-navy-monogram.svg" alt="" width={30} height={30} style={{ display: "block", borderRadius: 9999 }} />
           <span style={{ fontWeight: 700, letterSpacing: "-0.02em" }}>Andrew Pendleton</span>
         </a>
         <nav aria-label="Main" style={{ display: "flex", alignItems: "center", gap: "var(--a3kds-space-1)", flexWrap: "wrap" }}>
