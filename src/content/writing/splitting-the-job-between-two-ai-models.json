@@ -1,0 +1,213 @@
+{
+  "slug": "splitting-the-job-between-two-ai-models",
+  "title": "Splitting the Job Between Two AI Models",
+  "excerpt": "Running one model to build and another to validate caught logic and intent gaps that passing tests left behind.",
+  "publishedDate": "2026-12-08",
+  "date": "Dec 8, 2026",
+  "railLabel": "Essay · December 2026",
+  "words": "1,240 words",
+  "readTime": "5 min read",
+  "rule": "CYAN",
+  "featureWord": "Sign-off.",
+  "sections": [
+    {
+      "id": "why-tests-alone-were-not-enough",
+      "title": "Why tests alone were not enough"
+    },
+    {
+      "id": "three-catches-from-the-log",
+      "title": "Three catches from the log"
+    },
+    {
+      "id": "the-markdown-file-did-half-the-work",
+      "title": "The markdown file did half the work"
+    },
+    {
+      "id": "where-two-models-still-needed-a-human",
+      "title": "Where two models still needed a human"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "figure",
+      "src": "/img/writing/splitting-the-job-between-two-ai-models/two-model-header.svg",
+      "alt": "Two-Model Workflow Architecture",
+      "width": 880,
+      "height": 250,
+      "isTop": true
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Over four days in September 2026, I migrated my personal website onto a design system I have been building on my own time, with AI doing almost all of the implementation. I treated the site as a deliberate sandbox to stress-test the design system and an agentic workflow safely before trusting either one on higher-stakes client work. Earlier in the project I kept running into a pattern I have now seen repeatedly when relying on a single model. The model wrote confident code, ran its own checks, glossed over errors that contradicted the path it was already on, and declared the work complete. On the surface everything looked great. The work was moving quickly, yet hidden errors kept piling up underneath. Optimizing for execution speed alone was clearly not enough."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "To slow that pattern down, I split the work between two models and used a plain markdown file for them to communicate through. Claude wrote the code, Codex independently validated every deliverable against the project plan, and nothing moved forward until Codex checked the evidence and signed off. I paired two different models to reduce shared blind spots, though I did not run a controlled comparison against two separate sessions of the same model. The separated roles and the written evidence contract may have done as much of the work as using a second vendor. Across those four days, the two models exchanged 359 logged entries in that file and closed all 78 items in the plan."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "why-tests-alone-were-not-enough",
+      "text": "Why tests alone were not enough",
+      "accent": "blue"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "There is fair pushback to adding a second model into the loop. Two probabilistic systems do not add up to a deterministic one, and a second model brings its own blind spots. Compilers, linters, and unit tests are fast, cheap, and repeatable, so they should do the heavy lifting before anyone considers a second model. I relied on them throughout my project. Hundreds of automated checks ran during the build, and they caught plenty of syntax mistakes, broken imports, and regressions."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "What surprised me was how many real problems still made it past those checks. Apart from broken code, the failures that hurt me most were about whether a proposed solution actually solved the problem I had described, whether alternatives had been weighed honestly, and whether the finished work matched the intent of the request. A unit test can tell you whether code satisfies the assertion written for it. It has a much harder time telling you that the assertion itself tested the wrong thing, or that the builder quietly lowered the bar to make the suite turn green."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Anthropic's engineering team has written about a related pattern in "
+        },
+        {
+          "type": "link",
+          "text": "Harness design for long-running application development",
+          "href": "https://www.anthropic.com/engineering/harness-design-long-running-apps"
+        },
+        {
+          "type": "text",
+          "text": ", separating the planner, the generator, and the evaluator because a model grading its own work tends to approve its own mistakes. Watching that dynamic play out inside my own repository made the gap concrete."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "three-catches-from-the-log",
+      "text": "Three catches from the log",
+      "accent": "pink"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Reading back through the communication log, the most useful catches were gaps in reasoning or evidence that looked finished until someone looked under the hood."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "The first was a detail panel component that was supposed to cover a five-column sidebar in a page template. Claude gave the panel a fixed width of 320 pixels, measured it inside a 1,004-pixel preview container, and reported that it fit cleanly without overflowing. Every test passed. On review, Codex pointed out that fitting inside a container is containment, not alignment with the sidebar. At desktop width the actual sidebar was 287.75 pixels wide, so the fixed panel overflowed past the sidebar by more than 32 pixels and broke the template's rule against fixed widths. Moving at the speed I was moving, I would have missed that completely."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "/img/writing/splitting-the-job-between-two-ai-models/detailpanel-render.svg",
+      "alt": "A3KDS DetailPanel Component Render: Fixed Width Versus Span Alignment",
+      "width": 880,
+      "height": 410
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "The second catch came when Claude reported that homepage contrast was covered by our token palette validator and two manual exceptions on colored backgrounds. Every palette check was green. Codex pushed back that validating token definitions does not prove rendered contrast across local styles on the built page, and asked for a computed browser audit instead. That audit caught five 11-pixel card labels on white backgrounds failing at 2.42:1 where 4.5:1 was required. Nothing was wrong with the tokens or the card component. A raw neutral palette step was standing in for a semantic text role, which was the exact kind of mismatch a palette validator could not see."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "The third catch went in the opposite direction. Near closeout, Claude ran a browser check, reported that a recent commit had broken the detail panel across the package, and suggested issuing a warning for the release. Codex reproduced the exact run and showed that the test was flagging the panel's closed, off-canvas state as an overflow error. The panel was fine, and Claude had compared two runs taken with different versions of the test script. Without the independent check, I would have chased a bug that did not exist."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "/img/writing/splitting-the-job-between-two-ai-models/contrast-and-catches.svg",
+      "alt": "Three Catches That Passed Automated Checks",
+      "width": 880,
+      "height": 300
+    },
+    {
+      "type": "heading",
+      "id": "the-markdown-file-did-half-the-work",
+      "text": "The markdown file did half the work",
+      "accent": "cyan"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Putting two models in separate chat windows would not have produced those results if I had kept copying and pasting summaries between them, which is how I started. What made the setup work was a single append-only markdown file with a strict table format. Every entry contained a message ID, a timestamp, a sender, a receipt stamp, a status label, and links to exact commits and test outputs. Neither model was allowed to rewrite earlier rows or accept its own work."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "That structure changed how both models behaved. Because every claim had to point to a file, a commit hash, or a test command the other model could run independently, vague assurances stopped working. When Claude narrated that a print layout looked right without saving a PDF, Codex rejected the claim until the actual file existed."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Reading that exchange in one place also changed my role as the owner. Some rows showed one model getting called out and immediately owning up to a mistake. Other rows showed a model pushing back with evidence to defend its choice. Watching both responses side by side made it much easier to separate genuine errors from differences of opinion, and to see the assumptions and tradeoffs underneath each decision."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "where-two-models-still-needed-a-human",
+      "text": "Where two models still needed a human",
+      "accent": "deep"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "This workflow is not bulletproof, and it came with its own failure mode. More than once, the two models got locked into a back-and-forth over minor details in their own tracking scripts and documentation that had almost no effect on the actual website. One model would flag a small edge case, the other would harden the tooling to satisfy it, and the next review would surface two more small gaps in the new guardrails. The issue was not simply moving slowly. Left alone, that loop turned into a gate they would never move past, so twice I had to step in and tell them directly to stop iterating on the plan and move back to shipping the site."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "That friction showed me where I still belong inside an AI-heavy workflow. Splitting implementation from validation is a good way to break a single model's habit of talking itself into a passing result, and a shared markdown file is enough to keep the reasoning transparent. Neither model, however, has a reliable sense of proportion. Deciding what the problem actually is, judging whether an edge case deserves another round, and breaking deadlocks so the work actually ships are still my job."
+        }
+      ]
+    }
+  ]
+}

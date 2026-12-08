@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" role="img" aria-labelledby="cat-title cat-desc">
+  <title id="cat-title">Three Catches That Passed Automated Checks</title>
+  <desc id="cat-desc">Three-card visual summary of what automated checks passed versus what the independent validator caught: fixed width geometry, rendered 2.42 to 1 card label contrast versus 5.66 to 1 muted text role, and a closed off-canvas panel false alarm.</desc>
+
+  <!-- Outer card surface -->
+  <rect x="0" y="0" width="880" height="300" rx="16" fill="#f7fafc" stroke="#d9e6ee" stroke-width="1.5" />
+
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <text x="28" y="34" font-size="10.5" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600" letter-spacing="1.4" fill="#0A6EC2">THREE CATCHES FROM THE COMMUNICATION LOG</text>
+    <text x="28" y="55" font-size="14" font-weight="600" fill="#1f2e3d">Why green checks still needed an independent reader</text>
+
+    <!-- CARD 1: GEOMETRY -->
+    <rect x="28" y="74" width="262" height="198" rx="12" fill="#ffffff" stroke="#d9e6ee" stroke-width="1.2" />
+    <text x="44" y="98" font-size="10" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600" fill="#5f88a5">01 · LAYOUT INTENT</text>
+    <text x="44" y="119" font-size="13.5" font-weight="700" fill="#1f2e3d">Containment vs. alignment</text>
+
+    <!-- Mini schematic -->
+    <rect x="44" y="132" width="230" height="54" rx="8" fill="#f7fafc" stroke="#d9e6ee" stroke-width="1" />
+    <rect x="196" y="138" width="72" height="42" rx="4" fill="none" stroke="#0A6EC2" stroke-width="1.2" stroke-dasharray="3 2" />
+    <rect x="176" y="140" width="92" height="38" rx="5" fill="#BE3372" opacity="0.16" stroke="#BE3372" stroke-width="1.2" />
+    <text x="54" y="156" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#476b85">Panel: 320px</text>
+    <text x="54" y="172" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#0A6EC2">Sidebar: 287.75px</text>
+
+    <text x="44" y="206" font-size="11.5" fill="#237714" font-weight="600">Tests: passed containment</text>
+    <text x="44" y="224" font-size="11.5" fill="#38546a">Validator: broke span rule by</text>
+    <text x="44" y="240" font-size="11.5" fill="#38546a">32.25px on desktop template</text>
+    <text x="44" y="260" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#5f88a5">CX-074 → CL-237</text>
+
+    <!-- CARD 2: RENDERED CONTRAST (ACTUAL A3KDS COLOR SWATCHES!) -->
+    <rect x="309" y="74" width="262" height="198" rx="12" fill="#ffffff" stroke="#d9e6ee" stroke-width="1.2" />
+    <text x="325" y="98" font-size="10" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600" fill="#5f88a5">02 · RENDERED CONTRAST</text>
+    <text x="325" y="119" font-size="13.5" font-weight="700" fill="#1f2e3d">Palette step vs. text role</text>
+
+    <!-- Real color swatches on #ffffff -->
+    <rect x="325" y="132" width="110" height="54" rx="8" fill="#ffffff" stroke="#BE3372" stroke-width="1.2" />
+    <text x="335" y="151" font-size="11" font-weight="600" fill="#8aabc2">CARD LABEL</text>
+    <text x="335" y="167" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#BE3372">2.42:1 FAIL</text>
+    <text x="335" y="179" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#5f88a5">neutral-400</text>
+
+    <rect x="445" y="132" width="110" height="54" rx="8" fill="#ffffff" stroke="#237714" stroke-width="1.2" />
+    <text x="455" y="151" font-size="11" font-weight="600" fill="#476b85">CARD LABEL</text>
+    <text x="455" y="167" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#237714">5.66:1 AA PASS</text>
+    <text x="455" y="179" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#5f88a5">text-muted</text>
+
+    <text x="325" y="206" font-size="11.5" fill="#237714" font-weight="600">Tests: token palette green</text>
+    <text x="325" y="224" font-size="11.5" fill="#38546a">Validator: requested computed</text>
+    <text x="325" y="240" font-size="11.5" fill="#38546a">audit, catching 5 failing labels</text>
+    <text x="325" y="260" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#5f88a5">CX-074 → CL-238</text>
+
+    <!-- CARD 3: FALSE ALARM -->
+    <rect x="590" y="74" width="262" height="198" rx="12" fill="#ffffff" stroke="#d9e6ee" stroke-width="1.2" />
+    <text x="606" y="98" font-size="10" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600" fill="#5f88a5">03 · FALSE REGRESSION</text>
+    <text x="606" y="119" font-size="13.5" font-weight="700" fill="#1f2e3d">Closed panel off-canvas</text>
+
+    <!-- Mini off-canvas visual -->
+    <rect x="606" y="132" width="230" height="54" rx="8" fill="#f7fafc" stroke="#d9e6ee" stroke-width="1" />
+    <rect x="614" y="139" width="132" height="40" rx="5" fill="#ffffff" stroke="#d9e6ee" stroke-width="1" />
+    <text x="624" y="162" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#476b85">Viewport</text>
+    <rect x="752" y="139" width="76" height="40" rx="5" fill="#eef4f8" stroke="#5f88a5" stroke-width="1.2" stroke-dasharray="3 2" />
+    <text x="790" y="156" text-anchor="middle" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#476b85">Closed</text>
+    <text x="790" y="170" text-anchor="middle" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#5f88a5">translate(100%)</text>
+
+    <text x="606" y="206" font-size="11.5" fill="#BE3372" font-weight="600">Builder: flagged shipped bug</text>
+    <text x="606" y="224" font-size="11.5" fill="#38546a">Validator: proved probe read</text>
+    <text x="606" y="240" font-size="11.5" fill="#38546a">hidden off-canvas panel state</text>
+    <text x="606" y="260" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#5f88a5">CX-097 → CL-261</text>
+  </g>
+</svg>
