@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-labelledby="pvd-title pvd-desc">
+  <title id="pvd-title">Pivoting versus Drifting</title>
+  <desc id="pvd-desc">A two-panel diagram comparing pivoting from an anchored hypothesis based on customer feedback against drifting between external voices without a hypothesis of your own.</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0A6EC2" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0C4E8C" />
+    </marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#BE3372" />
+    </marker>
+  </defs>
+
+  <!-- Outer card surface -->
+  <rect x="0" y="0" width="880" height="340" rx="16" fill="#f7fafc" stroke="#dbe5ee" stroke-width="1.5" />
+
+  <!-- Subtle center divider -->
+  <line x1="440" y1="24" x2="440" y2="316" stroke="#dbe5ee" stroke-width="1.5" stroke-dasharray="4 6" />
+
+  <!-- LEFT PANEL: PIVOTING -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <!-- Top accent bar -->
+    <rect x="28" y="24" width="36" height="4" rx="2" fill="#0A6EC2" />
+    <text x="28" y="54" font-size="11" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="600" letter-spacing="1.6" fill="#0A6EC2">PIVOTING</text>
+    <text x="28" y="76" font-size="14" font-weight="600" fill="#1f2e3d">Anchored in a hypothesis you hold</text>
+
+    <!-- Baseline grid -->
+    <line x1="44" y1="210" x2="404" y2="210" stroke="#e2ebf2" stroke-width="1" />
+
+    <!-- Anchor node: Your hypothesis -->
+    <circle cx="88" cy="210" r="18" fill="#141f29" />
+    <circle cx="88" cy="210" r="7" fill="#4FE7AF" />
+    <text x="88" y="248" text-anchor="middle" font-size="12" font-weight="600" fill="#141f29">Your hypothesis</text>
+    <text x="88" y="264" text-anchor="middle" font-size="11" fill="#526c82">Built from your own</text>
+    <text x="88" y="278" text-anchor="middle" font-size="11" fill="#526c82">observations</text>
+
+    <!-- Test vector to Customer feedback -->
+    <line x1="110" y1="210" x2="214" y2="210" stroke="#0A6EC2" stroke-width="2.5" marker-end="url(#arrow-blue)" />
+    <text x="162" y="198" text-anchor="middle" font-size="10.5" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#0A6EC2">TEST</text>
+
+    <!-- Feedback point (diamond) -->
+    <polygon points="240,192 258,210 240,228 222,210" fill="#ffffff" stroke="#0A6EC2" stroke-width="2.5" />
+    <circle cx="240" cy="210" r="3.5" fill="#0A6EC2" />
+    <text x="240" y="250" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2e3d">Customer feedback</text>
+    <text x="240" y="266" text-anchor="middle" font-size="11" fill="#526c82">Reveals a gap</text>
+
+    <!-- Original path (faded dashed) -->
+    <line x1="262" y1="210" x2="366" y2="210" stroke="#b9cad8" stroke-width="1.5" stroke-dasharray="4 4" />
+    <text x="366" y="226" text-anchor="end" font-size="10.5" fill="#8199ad">Disproved</text>
+
+    <!-- Deliberate pivot upward -->
+    <line x1="252" y1="198" x2="346" y2="128" stroke="#0C4E8C" stroke-width="2.5" marker-end="url(#arrow-teal)" />
+    <text x="285" y="152" text-anchor="middle" font-size="10.5" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#0C4E8C" transform="rotate(-37 285 152)">REVISE</text>
+
+    <!-- Revised frame node -->
+    <rect x="352" y="100" width="60" height="36" rx="8" fill="#0A6EC2" />
+    <circle cx="382" cy="118" r="5" fill="#4FE7AF" />
+    <text x="382" y="154" text-anchor="middle" font-size="12" font-weight="600" fill="#141f29">Revised frame</text>
+    <text x="382" y="170" text-anchor="middle" font-size="11" fill="#526c82">Earned change</text>
+  </g>
+
+  <!-- RIGHT PANEL: DRIFTING -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <!-- Top accent bar -->
+    <rect x="468" y="24" width="36" height="4" rx="2" fill="#BE3372" />
+    <text x="468" y="54" font-size="11" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="600" letter-spacing="1.6" fill="#BE3372">DRIFTING</text>
+    <text x="468" y="76" font-size="14" font-weight="600" fill="#1f2e3d">Moving toward whoever spoke last</text>
+
+    <!-- Unanchored start (hollow dashed circle) -->
+    <circle cx="508" cy="212" r="16" fill="#ffffff" stroke="#99afc2" stroke-width="2" stroke-dasharray="4 3" />
+    <text x="508" y="248" text-anchor="middle" font-size="12" font-weight="600" fill="#526c82">No anchor</text>
+    <text x="508" y="264" text-anchor="middle" font-size="11" fill="#738ca0">Unsettled problem</text>
+
+    <!-- Bounce 1: Mentor's word -->
+    <path d="M 524 202 Q 558 148 594 140" fill="none" stroke="#BE3372" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow-pink)" />
+    <circle cx="614" cy="136" r="14" fill="#BE3372" />
+    <text x="614" y="114" text-anchor="middle" font-size="12" font-weight="600" fill="#BE3372">Mentor's word</text>
+
+    <!-- Bounce 2: Next group -->
+    <path d="M 628 144 Q 674 176 704 210" fill="none" stroke="#BE3372" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow-pink)" />
+    <circle cx="722" cy="224" r="14" fill="#ffffff" stroke="#BE3372" stroke-width="2.5" />
+    <text x="722" y="256" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2e3d">Next interviews</text>
+    <text x="722" y="272" text-anchor="middle" font-size="11" fill="#526c82">Previous word dropped</text>
+
+    <!-- Bounce 3: Next voice -->
+    <path d="M 736 214 Q 778 178 806 146" fill="none" stroke="#BE3372" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow-pink)" />
+    <circle cx="822" cy="134" r="12" fill="#ffffff" stroke="#BE3372" stroke-width="2" stroke-dasharray="3 3" />
+    <text x="822" y="112" text-anchor="middle" font-size="11.5" font-weight="600" fill="#738ca0">Next voice</text>
+
+    <!-- Bottom caption inside right panel -->
+    <text x="660" y="306" text-anchor="middle" font-size="11" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#BE3372">EACH NEW VOICE REPLACES THE LAST</text>
+  </g>
+
+  <!-- Bottom caption inside left panel -->
+  <text x="220" y="306" text-anchor="middle" font-size="11" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#0C4E8C">EVIDENCE REFINES WHAT YOU ALREADY OWN</text>
+</svg>

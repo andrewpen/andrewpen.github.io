@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" width="880" height="220" role="img" aria-labelledby="hdr-title hdr-desc">
+  <title id="hdr-title">Shifting ownership of the problem frame</title>
+  <desc id="hdr-desc">A minimalist geometric editorial graphic showing two frames: on the left a heavy mentor-drawn frame crowding out the student's work, and on the right the mentor stepping back while the student's own frame takes shape.</desc>
+
+  <!-- Navy editorial ground -->
+  <rect x="0" y="0" width="880" height="220" rx="16" fill="#141f29" />
+
+  <!-- Subtle architectural dot/line grid -->
+  <g stroke="#223444" stroke-width="1">
+    <line x1="0" y1="55" x2="880" y2="55" />
+    <line x1="0" y1="110" x2="880" y2="110" />
+    <line x1="0" y1="165" x2="880" y2="165" />
+    <line x1="220" y1="0" x2="220" y2="220" />
+    <line x1="440" y1="0" x2="440" y2="220" />
+    <line x1="660" y1="0" x2="660" y2="220" />
+  </g>
+
+  <!-- LEFT HALF: Mentor framing for the student (heavy solid outer frame, small faint inner frame) -->
+  <g>
+    <text x="48" y="36" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" letter-spacing="1.8" fill="#8aabc2">GIVEN FRAME</text>
+    <!-- Heavy mentor box -->
+    <rect x="48" y="54" width="290" height="116" rx="10" fill="#1c2c3a" stroke="#BE3372" stroke-width="2.5" />
+    <!-- Crisp rigid lines inside -->
+    <line x1="72" y1="84" x2="210" y2="84" stroke="#BE3372" stroke-width="3" stroke-linecap="round" />
+    <line x1="72" y1="104" x2="176" y2="104" stroke="#536f85" stroke-width="2" stroke-linecap="round" />
+    <!-- Tiny sidelined student frame -->
+    <rect x="242" y="96" width="74" height="54" rx="6" fill="none" stroke="#11C4D4" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.65" />
+    <circle cx="279" cy="123" r="4" fill="#11C4D4" opacity="0.65" />
+    <text x="48" y="196" font-family="Inter, -apple-system, sans-serif" font-size="12" fill="#8aabc2">Tidy in the moment, easy to drop</text>
+  </g>
+
+  <!-- CENTER TRANSITION CHEVRONS -->
+  <g stroke="#11C4D4" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+    <polyline points="424,98 438,110 424,122" />
+    <polyline points="440,98 454,110 440,122" opacity="0.45" />
+  </g>
+
+  <!-- RIGHT HALF: Mentor stepping back, student owning the frame -->
+  <g>
+    <text x="518" y="36" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" letter-spacing="1.8" fill="#4FE7AF">OWNED FRAME</text>
+    <!-- Subtle mentor boundary stepping back -->
+    <rect x="518" y="54" width="72" height="116" rx="10" fill="none" stroke="#395268" stroke-width="1.5" stroke-dasharray="4 4" />
+    <circle cx="554" cy="112" r="5" fill="#8aabc2" />
+    <!-- Strong student-owned frame with rough sketch ticks + solid anchor -->
+    <rect x="614" y="54" width="218" height="116" rx="10" fill="#192938" stroke="#4FE7AF" stroke-width="2.5" />
+    <!-- Iteration traces inside -->
+    <path d="M 638 142 C 668 136, 682 104, 718 106 C 750 108, 766 86, 804 86" fill="none" stroke="#11C4D4" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="638" cy="142" r="4" fill="#8aabc2" />
+    <circle cx="718" cy="106" r="5" fill="#0A6EC2" stroke="#ffffff" stroke-width="1.5" />
+    <circle cx="804" cy="86" r="6" fill="#4FE7AF" />
+    <text x="518" y="196" font-family="Inter, -apple-system, sans-serif" font-size="12" fill="#cfe2ee">Wrestled with, tested, and defended</text>
+  </g>
+
+  <!-- Signature bottom 4-color accent bar (matches andrewpendleton.io hero) -->
+  <rect x="0" y="214" width="220" height="6" fill="#0A6EC2" />
+  <rect x="220" y="214" width="220" height="6" fill="#BE3372" />
+  <rect x="440" y="214" width="220" height="6" fill="#11C4D4" />
+  <rect x="660" y="214" width="220" height="6" fill="#4FE7AF" />
+</svg>
