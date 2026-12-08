@@ -4,6 +4,16 @@ import {
   Cpu, RefreshCw, Handshake,
 } from "lucide-react";
 import { BLUE, PINK, MINT, CYAN, DEEP } from "./boldPalette";
+import { generatedEssays } from "../content/writing";
+import type { EssayRuleKey } from "./essayTypes";
+
+const essayRuleColor: Record<EssayRuleKey, string> = {
+  BLUE,
+  PINK,
+  CYAN,
+  MINT,
+  DEEP,
+};
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 
@@ -354,7 +364,18 @@ export const mentoringPost = {
   hasFullPost: true,
 };
 
-const allPosts = [
+const generatedPosts = generatedEssays.map((essay) => ({
+  slug: essay.slug as string | null,
+  title: essay.title,
+  date: essay.date,
+  words: essay.words,
+  rule: essayRuleColor[essay.rule] ?? CYAN,
+  excerpt: essay.excerpt,
+  ...(essay.featureWord ? { featureWord: essay.featureWord } : {}),
+  hasFullPost: true,
+}));
+
+const manualPosts = [
   mentoringPost,
   {
     slug: "the-compound-professional-is-not-coming",
@@ -410,6 +431,12 @@ const allPosts = [
     excerpt: "Eighty-six percent adoption did not come from the teams who agreed with me. It came from the two who spent a year telling me the system was wrong.",
     hasFullPost: false,
   },
+];
+
+const generatedSlugs = new Set(generatedPosts.map((p) => p.slug));
+const allPosts = [
+  ...generatedPosts,
+  ...manualPosts.filter((p) => !p.slug || !generatedSlugs.has(p.slug)),
 ];
 
 export const posts = allPosts.filter((p) => p.hasFullPost);

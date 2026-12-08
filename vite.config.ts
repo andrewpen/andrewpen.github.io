@@ -1,7 +1,21 @@
 import { defineConfig } from 'vite'
+import fs from 'node:fs'
 import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+
+function discoverWritingEntries(): Record<string, string> {
+  const writingDir = path.resolve(__dirname, 'writing')
+  if (!fs.existsSync(writingDir)) return {}
+  const entries: Record<string, string> = {}
+  for (const file of fs.readdirSync(writingDir).sort()) {
+    if (!file.endsWith('.html')) continue
+    const slug = file.replace(/\.html$/, '')
+    const key = `writing_${slug.replace(/[^a-zA-Z0-9]+/g, '_')}`
+    entries[key] = path.resolve(writingDir, file)
+  }
+  return entries
+}
 
 
 function figmaAssetResolver() {
@@ -40,8 +54,7 @@ export default defineConfig({
         main: path.resolve(__dirname, 'index.html'),
         resume: path.resolve(__dirname, 'resume.html'),
         writing: path.resolve(__dirname, 'writing.html'),
-        writingCompoundProfessional: path.resolve(__dirname, 'writing/the-compound-professional-is-not-coming.html'),
-        writingMentoring: path.resolve(__dirname, 'writing/mentoring-without-superficial-progress.html'),
+        ...discoverWritingEntries(),
         csAiReady: path.resolve(__dirname, 'case-studies/ai-ready-design-system.html'),
         csValueDriven: path.resolve(__dirname, 'case-studies/value-driven-alignment.html'),
         csCrossPlatform: path.resolve(__dirname, 'case-studies/cross-platform-evolution.html'),

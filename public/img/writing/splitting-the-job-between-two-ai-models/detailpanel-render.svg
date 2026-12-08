@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410" role="img" aria-labelledby="dp-title dp-desc">
+  <title id="dp-title">A3KDS DetailPanel Component Render: Fixed Width Versus Span Alignment</title>
+  <desc id="dp-desc">Side-by-side visual render of the A3KDS DetailPanel component inside the 16-column Content plus detail template. On the left, a fixed 320px width passes containment tests while bleeding 32.25px past the 287.75px five-column sidebar into the content column. On the right, grid-column span 5 aligns the panel flush with the sidebar at zero pixel delta.</desc>
+
+  <!-- Outer card surface matching A3KDS surface-raised / border-subtle -->
+  <rect x="0" y="0" width="880" height="410" rx="16" fill="#f7fafc" stroke="#d9e6ee" stroke-width="1.5" />
+
+  <!-- Center dashed divider -->
+  <line x1="440" y1="24" x2="440" y2="366" stroke="#d9e6ee" stroke-width="1.5" stroke-dasharray="4 6" />
+
+  <!-- ========================================================= -->
+  <!-- LEFT PANEL: BEFORE (320px fixed — Containment only)        -->
+  <!-- ========================================================= -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <rect x="28" y="24" width="36" height="4" rx="2" fill="#BE3372" />
+    <text x="28" y="50" font-size="10.5" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600" letter-spacing="1.4" fill="#BE3372">BEFORE · CONTAINMENT ONLY</text>
+    <text x="28" y="72" font-size="14" font-weight="600" fill="#1f2e3d">Fixed 320px panel passes tests, misses sidebar</text>
+
+    <!-- Status badge: TESTS PASS -->
+    <rect x="308" y="34" width="104" height="22" rx="11" fill="#eef4f8" stroke="#d9e6ee" stroke-width="1" />
+    <circle cx="321" cy="45" r="3.5" fill="#237714" />
+    <text x="331" y="49" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600" fill="#237714">TESTS: PASS</text>
+
+    <!-- Template host canvas (384px wide representing 16 columns) -->
+    <rect x="28" y="92" width="384" height="228" rx="12" fill="#ffffff" stroke="#d9e6ee" stroke-width="1.2" />
+
+    <!-- Subtle 16-column grid guides inside host (x=40 to x=400 => 360px content width; 11 cols = 247.5px, 5 cols = 112.5px) -->
+    <!-- Content region: x=40..282 (11 cols); Sidebar region: x=288..400 (5 cols = 112px scaled for 287.75px) -->
+    <g fill="#eef4f8" opacity="0.55">
+      <rect x="40" y="102" width="18" height="208" rx="2" />
+      <rect x="63" y="102" width="18" height="208" rx="2" />
+      <rect x="86" y="102" width="18" height="208" rx="2" />
+      <rect x="109" y="102" width="18" height="208" rx="2" />
+      <rect x="132" y="102" width="18" height="208" rx="2" />
+      <rect x="155" y="102" width="18" height="208" rx="2" />
+      <rect x="178" y="102" width="18" height="208" rx="2" />
+      <rect x="201" y="102" width="18" height="208" rx="2" />
+      <rect x="224" y="102" width="18" height="208" rx="2" />
+      <rect x="247" y="102" width="18" height="208" rx="2" />
+      <rect x="270" y="102" width="18" height="208" rx="2" />
+      <rect x="293" y="102" width="18" height="208" rx="2" />
+      <rect x="316" y="102" width="18" height="208" rx="2" />
+      <rect x="339" y="102" width="18" height="208" rx="2" />
+      <rect x="362" y="102" width="18" height="208" rx="2" />
+      <rect x="385" y="102" width="15" height="208" rx="2" />
+    </g>
+
+    <!-- Primary Row: Content Card (11 cols: x=40..284) -->
+    <rect x="40" y="112" width="244" height="122" rx="10" fill="#f7fafc" stroke="#d9e6ee" stroke-width="1" />
+    <text x="54" y="132" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.8" fill="#476b85">CONTENT · 11 COLS</text>
+    <rect x="54" y="144" width="150" height="8" rx="4" fill="#d9e6ee" />
+    <rect x="54" y="160" width="192" height="6" rx="3" fill="#e6eff5" />
+    <rect x="54" y="172" width="174" height="6" rx="3" fill="#e6eff5" />
+    <rect x="54" y="184" width="128" height="6" rx="3" fill="#e6eff5" />
+    <!-- Primary pill trigger inside content card -->
+    <rect x="54" y="202" width="84" height="20" rx="10" fill="#0A6EC2" />
+    <text x="96" y="215" text-anchor="middle" font-size="9.5" font-weight="600" fill="#ffffff">Inspect item</text>
+
+    <!-- Secondary Row Cards (8 + 4 + 4 cols, matching layouts/templates.json) -->
+    <rect x="40" y="246" width="176" height="62" rx="10" fill="#f7fafc" stroke="#d9e6ee" stroke-width="1" />
+    <text x="52" y="264" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#5f88a5">ACTIVITY · 8</text>
+    <rect x="52" y="274" width="110" height="6" rx="3" fill="#e6eff5" />
+    <rect x="52" y="286" width="84" height="6" rx="3" fill="#e6eff5" />
+
+    <rect x="224" y="246" width="84" height="62" rx="10" fill="#f7fafc" stroke="#d9e6ee" stroke-width="1" />
+    <text x="234" y="264" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#5f88a5">QUEUE · 4</text>
+    <rect x="234" y="276" width="56" height="6" rx="3" fill="#e6eff5" />
+
+    <rect x="316" y="246" width="84" height="62" rx="10" fill="#f7fafc" stroke="#d9e6ee" stroke-width="1" />
+    <text x="326" y="264" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#5f88a5">ERRORS · 4</text>
+    <rect x="326" y="276" width="50" height="6" rx="3" fill="#e6eff5" />
+
+    <!-- Actual 5-column sidebar target boundary (dashed blue line at x=293) -->
+    <line x1="293" y1="98" x2="293" y2="314" stroke="#0A6EC2" stroke-width="1.5" stroke-dasharray="4 3" />
+
+    <!-- REAL A3KDS DETAILPANEL COMPONENT RENDER (BEFORE: fixed 320px => scaled 138px wide, starting at x=262 instead of x=293!) -->
+    <!-- Drop shadow matching A3KDS elevation-raised -->
+    <rect x="262" y="112" width="138" height="122" rx="12" fill="#141f29" opacity="0.06" transform="translate(-2,3)" />
+    <!-- Panel surface: surface-raised #f7fafc, left border border-strong #5f88a5 -->
+    <path d="M 274 112 L 400 112 L 400 234 L 274 234 Q 262 234 262 222 L 262 124 Q 262 112 274 112 Z" fill="#f7fafc" stroke="#5f88a5" stroke-width="1.5" />
+
+    <!-- Highlight the +32.25px spillover strip (x=262..293) -->
+    <path d="M 274 113 L 293 113 L 293 233 L 274 233 Q 263 233 263 222 L 263 124 Q 263 113 274 113 Z" fill="#BE3372" opacity="0.16" />
+
+    <!-- DetailPanel Header (.a3kds-detailpanel-head) -->
+    <text x="274" y="132" font-size="11.5" font-weight="600" fill="#1f2e3d">DetailPanel</text>
+    <text x="386" y="133" text-anchor="middle" font-size="13" fill="#476b85">×</text>
+    <line x1="274" y1="141" x2="390" y2="141" stroke="#d9e6ee" stroke-width="1" />
+    <!-- DetailPanel Body (.a3kds-detailpanel-body) -->
+    <text x="274" y="156" font-size="9.5" fill="#38546a">Selection details</text>
+    <rect x="274" y="165" width="106" height="5.5" rx="2.75" fill="#d9e6ee" />
+    <rect x="274" y="176" width="90" height="5.5" rx="2.75" fill="#d9e6ee" />
+    <rect x="274" y="191" width="66" height="17" rx="8.5" fill="#eef4f8" />
+    <text x="307" y="203" text-anchor="middle" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600" fill="#BE3372">width: 320px</text>
+
+    <!-- Overflow callout bracket below panel -->
+    <line x1="262" y1="330" x2="293" y2="330" stroke="#BE3372" stroke-width="2" />
+    <line x1="262" y1="324" x2="262" y2="336" stroke="#BE3372" stroke-width="1.5" />
+    <line x1="293" y1="324" x2="293" y2="336" stroke="#BE3372" stroke-width="1.5" />
+    <text x="412" y="349" text-anchor="end" font-size="10" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600" fill="#BE3372">+32.25px past sidebar</text>
+    <text x="28" y="349" font-size="11" fill="#476b85">Fit host container (31.9%)</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- RIGHT PANEL: AFTER (grid-column: span 5 / -1 — Aligned)   -->
+  <!-- ========================================================= -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <rect x="468" y="24" width="36" height="4" rx="2" fill="#0A6EC2" />
+    <text x="468" y="50" font-size="10.5" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600" letter-spacing="1.4" fill="#0A6EC2">AFTER · SPAN-ALIGNED</text>
+    <text x="468" y="72" font-size="14" font-weight="600" fill="#1f2e3d">Covers exact 5-column sidebar (287.75px)</text>
+
+    <!-- Status badge: DELTA 0PX -->
+    <rect x="752" y="34" width="100" height="22" rx="11" fill="#141f29" />
+    <circle cx="765" cy="45" r="3.5" fill="#4FE7AF" />
+    <text x="775" y="49" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600" fill="#4FE7AF">DELTA: 0PX</text>
+
+    <!-- Template host canvas -->
+    <rect x="468" y="92" width="384" height="228" rx="12" fill="#ffffff" stroke="#d9e6ee" stroke-width="1.2" />
+
+    <!-- 16-column grid guides -->
+    <g fill="#eef4f8" opacity="0.55">
+      <rect x="480" y="102" width="18" height="208" rx="2" />
+      <rect x="503" y="102" width="18" height="208" rx="2" />
+      <rect x="526" y="102" width="18" height="208" rx="2" />
+      <rect x="549" y="102" width="18" height="208" rx="2" />
+      <rect x="572" y="102" width="18" height="208" rx="2" />
+      <rect x="595" y="102" width="18" height="208" rx="2" />
+      <rect x="618" y="102" width="18" height="208" rx="2" />
+      <rect x="641" y="102" width="18" height="208" rx="2" />
+      <rect x="664" y="102" width="18" height="208" rx="2" />
+      <rect x="687" y="102" width="18" height="208" rx="2" />
+      <rect x="710" y="102" width="18" height="208" rx="2" />
+      <rect x="733" y="102" width="18" height="208" rx="2" />
+      <rect x="756" y="102" width="18" height="208" rx="2" />
+      <rect x="779" y="102" width="18" height="208" rx="2" />
+      <rect x="802" y="102" width="18" height="208" rx="2" />
+      <rect x="825" y="102" width="15" height="208" rx="2" />
+    </g>
+
+    <!-- Primary Row: Content Card (11 cols: x=480..724) -->
+    <rect x="480" y="112" width="244" height="122" rx="10" fill="#f7fafc" stroke="#d9e6ee" stroke-width="1" />
+    <text x="494" y="132" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.8" fill="#476b85">CONTENT · 11 COLS</text>
+    <rect x="494" y="144" width="150" height="8" rx="4" fill="#d9e6ee" />
+    <rect x="494" y="160" width="192" height="6" rx="3" fill="#e6eff5" />
+    <rect x="494" y="172" width="174" height="6" rx="3" fill="#e6eff5" />
+    <rect x="494" y="184" width="128" height="6" rx="3" fill="#e6eff5" />
+    <rect x="494" y="202" width="84" height="20" rx="10" fill="#0A6EC2" />
+    <text x="536" y="215" text-anchor="middle" font-size="9.5" font-weight="600" fill="#ffffff">Inspect item</text>
+
+    <!-- Secondary Row Cards -->
+    <rect x="480" y="246" width="176" height="62" rx="10" fill="#f7fafc" stroke="#d9e6ee" stroke-width="1" />
+    <text x="492" y="264" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#5f88a5">ACTIVITY · 8</text>
+    <rect x="492" y="274" width="110" height="6" rx="3" fill="#e6eff5" />
+    <rect x="492" y="286" width="84" height="6" rx="3" fill="#e6eff5" />
+
+    <rect x="664" y="246" width="84" height="62" rx="10" fill="#f7fafc" stroke="#d9e6ee" stroke-width="1" />
+    <text x="674" y="264" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#5f88a5">QUEUE · 4</text>
+    <rect x="674" y="276" width="56" height="6" rx="3" fill="#e6eff5" />
+
+    <rect x="756" y="246" width="84" height="62" rx="10" fill="#f7fafc" stroke="#d9e6ee" stroke-width="1" />
+    <text x="766" y="264" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#5f88a5">ERRORS · 4</text>
+    <rect x="766" y="276" width="50" height="6" rx="3" fill="#e6eff5" />
+
+    <!-- Exact 5-column alignment guide at x=733 -->
+    <line x1="733" y1="98" x2="733" y2="314" stroke="#0A6EC2" stroke-width="2" />
+
+    <!-- REAL A3KDS DETAILPANEL COMPONENT RENDER (AFTER: grid-column: span 5 / -1 => x=733..840 exact) -->
+    <rect x="733" y="112" width="107" height="122" rx="12" fill="#141f29" opacity="0.06" transform="translate(-2,3)" />
+    <path d="M 745 112 L 840 112 L 840 234 L 745 234 Q 733 234 733 222 L 733 124 Q 733 112 745 112 Z" fill="#f7fafc" stroke="#0A6EC2" stroke-width="1.8" />
+
+    <!-- DetailPanel Header -->
+    <text x="744" y="132" font-size="11.5" font-weight="600" fill="#1f2e3d">DetailPanel</text>
+    <text x="828" y="133" text-anchor="middle" font-size="13" fill="#476b85">×</text>
+    <line x1="744" y1="141" x2="831" y2="141" stroke="#d9e6ee" stroke-width="1" />
+    <!-- DetailPanel Body -->
+    <text x="744" y="156" font-size="9.5" fill="#38546a">Selection details</text>
+    <rect x="744" y="165" width="76" height="5.5" rx="2.75" fill="#d9e6ee" />
+    <rect x="744" y="176" width="64" height="5.5" rx="2.75" fill="#d9e6ee" />
+    <rect x="744" y="191" width="84" height="17" rx="8.5" fill="#eef4f8" />
+    <text x="786" y="203" text-anchor="middle" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600" fill="#0A6EC2">span 5 / -1</text>
+
+    <!-- Exact span bracket below panel -->
+    <line x1="733" y1="330" x2="840" y2="330" stroke="#0A6EC2" stroke-width="2" />
+    <line x1="733" y1="324" x2="733" y2="336" stroke="#0A6EC2" stroke-width="1.5" />
+    <line x1="840" y1="324" x2="840" y2="336" stroke="#0A6EC2" stroke-width="1.5" />
+    <text x="852" y="349" text-anchor="end" font-size="10" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600" fill="#0A6EC2">5 cols · 287.75px exact</text>
+    <text x="468" y="349" font-size="11" fill="#476b85">Rule: spans, not fixed widths</text>
+  </g>
+
+  <!-- Footer spec bar -->
+  <line x1="28" y1="376" x2="852" y2="376" stroke="#d9e6ee" stroke-width="1" />
+  <text x="440" y="396" text-anchor="middle" font-size="10" font-family="'JetBrains Mono', ui-monospace, monospace" fill="#5f88a5">@a3kds/design-system · DetailPanel in Content + detail (16-col grid, 11 + 5 split) · Desktop 1440px specimen</text>
+</svg>
